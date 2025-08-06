@@ -1,0 +1,87 @@
+<header class="header">
+  <div class="header-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section">
+      <h1 class="page-title">{{ currentRoute }}</h1>
+      <nav class="breadcrumb-nav">
+        <span class="breadcrumb-item">Smart Traffic Admin</span>
+        <mat-icon class="breadcrumb-separator">chevron_right</mat-icon>
+        <span class="breadcrumb-item active">{{ currentRoute }}</span>
+      </nav>
+    </div>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Notifications -->
+      <button 
+        mat-icon-button 
+        class="notification-btn"
+        [matMenuTriggerFor]="notificationMenu"
+        matBadge="{{ notifications.length }}"
+        matBadgeColor="warn">
+        <mat-icon>notifications</mat-icon>
+      </button>
+
+      <mat-menu #notificationMenu="matMenu" class="notification-menu">
+        <div class="notification-header">
+          <h3>Notifications</h3>
+          <button mat-button color="primary" class="mark-all-read">Mark all read</button>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="notification-list">
+          <div 
+            *ngFor="let notification of notifications" 
+            class="notification-item"
+            [class]="'notification-' + notification.type">
+            <div class="notification-icon">
+              <mat-icon *ngIf="notification.type === 'warning'">warning</mat-icon>
+              <mat-icon *ngIf="notification.type === 'success'">check_circle</mat-icon>
+              <mat-icon *ngIf="notification.type === 'info'">info</mat-icon>
+            </div>
+            <div class="notification-content">
+              <p class="notification-message">{{ notification.message }}</p>
+              <span class="notification-time">{{ notification.time }}</span>
+            </div>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="notification-footer">
+          <button mat-button color="primary">View All Notifications</button>
+        </div>
+      </mat-menu>
+
+      <!-- User Menu -->
+      <button 
+        mat-button 
+        class="user-menu-btn"
+        [matMenuTriggerFor]="userMenu">
+        <div class="user-avatar">
+          <div class="avatar-circle">
+            {{ getInitials(currentUser?.username || '') }}
+          </div>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ currentUser?.username }}</span>
+          <span class="user-role">{{ currentUser?.role }}</span>
+        </div>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu" class="user-menu">
+        <button mat-menu-item>
+          <mat-icon>person</mat-icon>
+          <span>Profile</span>
+        </button>
+        <button mat-menu-item>
+          <mat-icon>settings</mat-icon>
+          <span>Settings</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</header> 

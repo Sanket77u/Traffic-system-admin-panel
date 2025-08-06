@@ -1,0 +1,139 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <!-- Traffic Light SVG Icon -->
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="9" y="2" width="6" height="20" rx="3" fill="currentColor"/>
+            <circle cx="12" cy="6" r="1.5" fill="#ef4444"/>
+            <circle cx="12" cy="10" r="1.5" fill="#f59e0b"/>
+            <circle cx="12" cy="14" r="1.5" fill="#22c55e"/>
+            <rect x="10" y="22" width="4" height="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h1 class="logo-title">Smart Traffic Admin</h1>
+        <p class="logo-subtitle">Traffic Management System</p>
+      </div>
+    </div>
+
+    <div class="login-form-section">
+      <h2 class="form-title">Welcome Back</h2>
+      <p class="form-subtitle">Sign in to access the admin panel</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <div class="form-field">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <input 
+              id="username"
+              type="text"
+              formControlName="username" 
+              placeholder="Enter your username"
+              autocomplete="username"
+              [class.error]="loginForm.get('username')?.hasError('required') && loginForm.get('username')?.touched">
+            
+            <!-- User SVG Icon -->
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+              <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="error-message" 
+               [class.show]="loginForm.get('username')?.hasError('required') && loginForm.get('username')?.touched">
+            Username is required
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input 
+              id="password"
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password" 
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [class.error]="(loginForm.get('password')?.hasError('required') || loginForm.get('password')?.hasError('minlength')) && loginForm.get('password')?.touched">
+            
+            <!-- Eye SVG Icon (toggles based on hidePassword) -->
+            <svg *ngIf="hidePassword" 
+                 class="input-icon" 
+                 (click)="hidePassword = !hidePassword"
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.88 9.88C9.321 10.439 9 11.169 9 12s.321 1.561.88 2.12C10.439 14.679 11.169 15 12 15s1.561-.321 2.12-.88C14.679 13.561 15 12.831 15 12s-.321-1.561-.88-2.12C13.561 9.321 12.831 9 12 9s-1.561.321-2.12.88z" fill="currentColor"/>
+              <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z" fill="currentColor"/>
+              <path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            
+            <svg *ngIf="!hidePassword" 
+                 class="input-icon" 
+                 (click)="hidePassword = !hidePassword"
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.88 9.88C9.321 10.439 9 11.169 9 12s.321 1.561.88 2.12C10.439 14.679 11.169 15 12 15s1.561-.321 2.12-.88C14.679 13.561 15 12.831 15 12s-.321-1.561-.88-2.12C13.561 9.321 12.831 9 12 9s-1.561.321-2.12.88z" fill="currentColor"/>
+              <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="error-message" 
+               [class.show]="loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched">
+            Password is required
+          </div>
+          <div class="error-message" 
+               [class.show]="loginForm.get('password')?.hasError('minlength') && loginForm.get('password')?.touched">
+            Password must be at least 6 characters
+          </div>
+        </div>
+
+        <button 
+          type="submit" 
+          class="login-button"
+          [disabled]="isLoading || !loginForm.valid">
+          
+          <!-- Loading Spinner SVG -->
+          <svg *ngIf="isLoading" 
+               class="spinner" 
+               viewBox="0 0 24 24" 
+               fill="none" 
+               xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25"/>
+            <path d="M4 12C4 16.4183 7.58172 20 12 20V22C6.47715 22 2 17.5228 2 12H4Z" fill="currentColor"/>
+          </svg>
+          
+          <span *ngIf="!isLoading">Sign In</span>
+          <span *ngIf="isLoading">Signing In...</span>
+        </button>
+      </form>
+
+      <div class="demo-credentials">
+        <div class="demo-card">
+          <div class="demo-card-content">
+            <h4>
+              <!-- Key SVG Icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 10V7C7 4.79086 8.79086 3 11 3H13C15.2091 3 17 4.79086 17 7V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="5" y="10" width="14" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="14" r="1" fill="currentColor"/>
+              </svg>
+              Demo Credentials
+            </h4>
+            <p><strong>Username:</strong> admin</p>
+            <p><strong>Password:</strong> admin123</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="background-decoration">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+  </div>
+</div>

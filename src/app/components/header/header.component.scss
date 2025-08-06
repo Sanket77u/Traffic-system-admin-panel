@@ -1,0 +1,297 @@
+.header {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 100%;
+}
+
+.breadcrumb-section {
+  .page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px;
+  }
+
+  .breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .breadcrumb-item {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 500;
+
+      &.active {
+        color: #3b82f6;
+        font-weight: 600;
+      }
+    }
+
+    .breadcrumb-separator {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: #94a3b8;
+    }
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .notification-btn {
+    position: relative;
+    color: #64748b;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #3b82f6;
+    }
+
+    ::ng-deep .mat-mdc-button-touch-target {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .user-avatar {
+      .avatar-circle {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 12px;
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+      }
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+
+      .user-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: #64748b;
+        text-transform: capitalize;
+      }
+    }
+
+    mat-icon {
+      color: #64748b;
+      transition: color 0.3s ease;
+    }
+
+    &:hover mat-icon {
+      color: #3b82f6;
+    }
+  }
+}
+
+// Notification Menu Styles
+::ng-deep .notification-menu {
+  .mat-mdc-menu-content {
+    padding: 0;
+    min-width: 320px;
+  }
+
+  .notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .mark-all-read {
+      font-size: 12px;
+      padding: 4px 8px;
+      min-width: auto;
+    }
+  }
+
+  .notification-list {
+    max-height: 300px;
+    overflow-y: auto;
+
+    .notification-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background: #f8fafc;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .notification-icon {
+        flex-shrink: 0;
+        margin-top: 2px;
+
+        mat-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .notification-content {
+        flex: 1;
+        min-width: 0;
+
+        .notification-message {
+          font-size: 14px;
+          color: #1e293b;
+          margin: 0 0 4px;
+          line-height: 1.4;
+        }
+
+        .notification-time {
+          font-size: 12px;
+          color: #64748b;
+        }
+      }
+
+      &.notification-warning .notification-icon mat-icon {
+        color: #f59e0b;
+      }
+
+      &.notification-success .notification-icon mat-icon {
+        color: #10b981;
+      }
+
+      &.notification-info .notification-icon mat-icon {
+        color: #3b82f6;
+      }
+    }
+  }
+
+  .notification-footer {
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+  }
+}
+
+// User Menu Styles
+::ng-deep .user-menu {
+  .mat-mdc-menu-content {
+    min-width: 200px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .header-content {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .breadcrumb-section {
+    .page-title {
+      font-size: 20px;
+    }
+
+    .breadcrumb-nav {
+      font-size: 12px;
+    }
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+
+    .user-menu-btn {
+      padding: 6px 12px;
+
+      .user-info {
+        display: none;
+      }
+
+      mat-icon {
+        display: none;
+      }
+    }
+  }
+}
+
+// Custom scrollbar for notification list
+::ng-deep .notification-list {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+} 

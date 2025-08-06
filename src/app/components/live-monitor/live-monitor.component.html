@@ -1,0 +1,160 @@
+<div class="live-monitor-container">
+  <app-sidebar>
+    <div class="live-monitor-content">
+      <app-header></app-header>
+      
+      <div class="live-monitor-main">
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-container">
+          <mat-spinner diameter="50"></mat-spinner>
+          <p>Loading camera feeds...</p>
+        </div>
+
+        <!-- Live Monitor Content -->
+        <div *ngIf="!isLoading" class="monitor-grid">
+          <!-- Camera Feeds Section -->
+          <div class="camera-feeds-section">
+            <mat-card class="feeds-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon class="live-indicator">fiber_manual_record</mat-icon>
+                  Live Camera Feeds
+                </mat-card-title>
+                <mat-card-subtitle>Real-time monitoring of all camera zones</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <mat-tab-group class="camera-tabs">
+                  <mat-tab 
+                    *ngFor="let camera of cameraFeeds" 
+                    [label]="camera.name"
+                    [disabled]="camera.status === 'offline'">
+                    
+                    <div class="camera-feed-container">
+                      <!-- Camera Status Header -->
+                      <div class="camera-status-header">
+                        <div class="camera-info">
+                          <h3>{{ camera.name }}</h3>
+                          <p>{{ camera.location }}</p>
+                        </div>
+                        <div class="camera-status">
+                          <span 
+                            class="status-badge"
+                            [class]="'status-' + camera.status">
+                            <div 
+                              class="status-dot"
+                              [style.background-color]="getStatusColor(camera.status)">
+                            </div>
+                            {{ camera.status }}
+                          </span>
+                          <div class="detection-count">
+                            <mat-icon>visibility</mat-icon>
+                            {{ camera.detections }} detections
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Camera Feed -->
+                      <div class="camera-feed">
+                        <div class="feed-placeholder" *ngIf="camera.status === 'offline'">
+                          <mat-icon>videocam_off</mat-icon>
+                          <p>Camera Offline</p>
+                          <span>No signal from {{ camera.name }}</span>
+                        </div>
+                        <div class="feed-video" *ngIf="camera.status === 'online'">
+                          <img [src]="camera.feedUrl" [alt]="camera.name + ' feed'" class="video-stream">
+                          <div class="feed-overlay">
+                            <div class="overlay-info">
+                              <span class="timestamp">{{ formatTime(currentTime) }}</span>
+                              <span class="camera-name">{{ camera.name }}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Live Detections for this Camera -->
+                      <div class="camera-detections">
+                        <h4>Recent Detections</h4>
+                        <div class="detections-list">
+                          <div 
+                            *ngFor="let detection of getDetectionsForCamera(camera.name)" 
+                            class="detection-item"
+                            [style.border-left-color]="getVehicleColor(detection.vehicleType)">
+                            <div class="detection-icon">
+                              <mat-icon [style.color]="getVehicleColor(detection.vehicleType)">
+                                {{ getVehicleIcon(detection.vehicleType) }}
+                              </mat-icon>
+                            </div>
+                            <div class="detection-info">
+                              <div class="detection-type">
+                                {{ detection.vehicleType.charAt(0).toUpperCase() + detection.vehicleType.slice(1) }}
+                                <span class="confidence">({{ (detection.confidenceScore * 100).toFixed(0) }}%)</span>
+                              </div>
+                              <div class="detection-time">
+                                {{ formatTime(detection.timestamp) }}
+                              </div>
+                            </div>
+                            <div class="detection-plate" *ngIf="detection.numberPlate">
+                              {{ detection.numberPlate }}
+                            </div>
+                          </div>
+                          <div *ngIf="getDetectionsForCamera(camera.name).length === 0" class="no-detections">
+                            <mat-icon>hourglass_empty</mat-icon>
+                            <p>No recent detections</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </mat-tab>
+                </mat-tab-group>
+              </mat-card-content>
+            </mat-card>
+          </div>
+
+          <!-- Live Updates Panel -->
+          <div class="live-updates-section">
+            <mat-card class="updates-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon class="live-indicator">fiber_manual_record</mat-icon>
+                  Live Updates
+                </mat-card-title>
+                <mat-card-subtitle>Real-time detection stream</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="updates-stream">
+                  <div 
+                    *ngFor="let detection of liveDetections" 
+                    class="update-item"
+                    [style.border-left-color]="getVehicleColor(detection.vehicleType)">
+                    <div class="update-icon">
+                      <mat-icon [style.color]="getVehicleColor(detection.vehicleType)">
+                        {{ getVehicleIcon(detection.vehicleType) }}
+                      </mat-icon>
+                    </div>
+                    <div class="update-content">
+                      <div class="update-header">
+                        <span class="vehicle-type">{{ detection.vehicleType.charAt(0).toUpperCase() + detection.vehicleType.slice(1) }}</span>
+                        <span class="camera-zone">{{ detection.cameraZone }}</span>
+                      </div>
+                      <div class="update-details">
+                        <span class="confidence">Confidence: {{ (detection.confidenceScore * 100).toFixed(0) }}%</span>
+                        <span class="timestamp">{{ formatTime(detection.timestamp) }}</span>
+                      </div>
+                      <div class="plate-number" *ngIf="detection.numberPlate">
+                        Plate: {{ detection.numberPlate }}
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf="liveDetections.length === 0" class="no-updates">
+                    <mat-icon>hourglass_empty</mat-icon>
+                    <p>Waiting for live updates...</p>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </div>
+    </div>
+  </app-sidebar>
+</div> 
